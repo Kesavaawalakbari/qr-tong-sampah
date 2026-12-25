@@ -11,7 +11,7 @@ qr/              QR Code PNG 2000x2000 px
 label/           Label siap cetak A6 (105x148 mm, 300 dpi)
 tools/generate_qr.py   pembuat QR + label
 ```
-Mengubah isi: edit `site/data/<kategori>.js` (daftar contoh, tips, catatan). Mengubah warna: `site/assets/style.css` (blok `.theme-...`).
+Mengubah isi: edit `site/data/<kategori>.js` (daftar contoh, tips, catatan; kata pertama tiap contoh adalah nama ikon di `site/assets/icons.svg`). Mengubah warna: `site/assets/style.css` (blok `:root` dan `.residu`, `.anorganik`, `.organik`). Aturan desain: `DESIGN.md`.
 
 ## Hosting (Vercel)
 Situs aktif di https://informasi-tong-sampah.vercel.app (project `informasi-tong-sampah`).
