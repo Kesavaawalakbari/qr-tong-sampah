@@ -13,19 +13,18 @@ tools/generate_qr.py   pembuat QR + label
 ```
 Mengubah isi: edit `site/data/<kategori>.js` (daftar contoh, tips, catatan). Mengubah warna: `site/assets/style.css` (blok `.theme-...`).
 
-## Hosting gratis dengan GitHub Pages (disarankan)
-1. Buat repositori publik di GitHub bernama `qr-tong-sampah`.
-2. Unggah isi folder `site/` (termasuk `.nojekyll`) ke cabang `main`, di bagian paling atas repositori.
-3. Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)` → Save.
-4. Tunggu 1–2 menit. Buka `https://<username>.github.io/qr-tong-sampah/residu/` di HP untuk mengecek.
-
-Alternatif: Netlify Drop (seret folder `site/` ke app.netlify.com/drop) atau Cloudflare Pages.
+## Hosting (Vercel)
+Situs aktif di https://informasi-tong-sampah.vercel.app (project `informasi-tong-sampah`).
+Setelah mengubah isi `site/`, unggah ulang:
+```
+vercel deploy --prod --cwd site
+```
 
 ## Alamat QR Code
-QR bawaan menunjuk ke `https://kesavaawalakbari.github.io/qr-tong-sampah/…`. Jika alamat hosting Anda berbeda, buat ulang:
+QR menunjuk ke `https://informasi-tong-sampah.vercel.app/…`. Jika alamat berubah, buat ulang:
 ```
 pip install qrcode pillow
-python3 tools/generate_qr.py https://alamat-anda.example
+python tools/generate_qr.py https://alamat-anda.example
 ```
 File baru otomatis menimpa isi `qr/` dan `label/`. Skrip menolak URL localhost.
 

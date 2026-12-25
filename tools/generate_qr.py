@@ -6,15 +6,16 @@ import qrcode
 from qrcode.constants import ERROR_CORRECT_Q
 from PIL import Image, ImageDraw, ImageFont
 
-BASE_URL = "https://kesavaawalakbari.github.io/qr-tong-sampah"
+BASE_URL = "https://informasi-tong-sampah.vercel.app"
 if len(sys.argv) > 1:
     BASE_URL = sys.argv[1]
 BASE_URL = BASE_URL.rstrip("/")
 assert BASE_URL.startswith("https://") and "localhost" not in BASE_URL and "127.0.0.1" not in BASE_URL, "URL harus https publik, bukan localhost"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FB = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-FR = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+LIB = "/usr/share/fonts/truetype/liberation/LiberationSans-"
+FB = LIB + "Bold.ttf" if os.path.exists(LIB + "Bold.ttf") else "arialbd.ttf"
+FR = LIB + "Regular.ttf" if os.path.exists(LIB + "Regular.ttf") else "arial.ttf"
 CATS = [
     ("residu", "MERAH", "SAMPAH RESIDU", (211, 47, 47), (255, 255, 255)),
     ("anorganik", "KUNING", "SAMPAH ANORGANIK", (249, 168, 37), (43, 29, 0)),
